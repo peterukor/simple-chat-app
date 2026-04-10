@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}SimpleChat — Home{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center g-4">
+
+        <!-- Create a Room -->
+        <div class="col-md-5">
+            <div class="chat-card h-100">
+                <h4 class="mb-1">Create a Room</h4>
+                <p class="text-muted small mb-4">
+                    Start a new chat. You'll get a 6-letter code to share with others.
+                </p>
+                <form action="{{ url_for('home.create_room') }}" method="post">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                    <div class="mb-3">
+                        <label for="create_username" class="form-label">Your Username</label>
+                        <input type="text" class="form-control" id="create_username"
+                               name="username" placeholder="Enter a username"
+                               maxlength="20" required />
+                    </div>
+                    <button type="submit" class="btn btn-create w-100">Create Room</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="col-md-1 d-flex align-items-center justify-content-center">
+            <div class="divider-text text-muted">or</div>
+        </div>
+
+        <!-- Join a Room -->
+        <div class="col-md-5">
+            <div class="chat-card h-100">
+                <h4 class="mb-1">Join a Room</h4>
+                <p class="text-muted small mb-4">
+                    Have a code? Enter it below to join an existing room.
+                </p>
+                <form action="{{ url_for('home.join_room') }}" method="post">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                    <div class="mb-3">
+                        <label for="room_code" class="form-label">Room Code</label>
+                        <input type="text" class="form-control text-uppercase" id="room_code"
+                               name="room_code" placeholder="6-letter code"
+                               maxlength="6" minlength="6"
+                               style="letter-spacing: 0.3em; font-weight: bold;"
+                               required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="join_username" class="form-label">Your Username</label>
+                        <input type="text" class="form-control" id="join_username"
+                               name="username" placeholder="Enter a username"
+                               maxlength="20" required />
+                    </div>
+                    <button type="submit" class="btn btn-join w-100">Join Room</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+{% endblock %}

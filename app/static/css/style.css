@@ -1,0 +1,249 @@
+/* ============================================================
+   style.css — SimpleChat Styles
+   Built on top of Bootstrap. Only custom styles live here.
+   ============================================================ */
+
+/* ------ Global ------ */
+body {
+    background-color: #1a1a2e;
+    color: #e0e0e0;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* ------ Navbar ------ */
+.chat-navbar {
+    background-color: #16213e;
+    border-bottom: 1px solid #0f3460;
+}
+
+/* ------ Home Page Cards ------ */
+.chat-card {
+    background-color: #16213e;
+    border: 1px solid #0f3460;
+    border-radius: 10px;
+    padding: 28px;
+}
+
+.chat-card .form-control {
+    background-color: #1a1a2e;
+    border-color: #0f3460;
+    color: #e0e0e0;
+}
+
+.chat-card .form-control:focus {
+    background-color: #1a1a2e;
+    border-color: #e94560;
+    color: #e0e0e0;
+    box-shadow: 0 0 0 0.2rem rgba(233, 69, 96, 0.25);
+}
+
+.chat-card .form-label {
+    color: #b0b0c0;
+}
+
+.btn-create {
+    background-color: #e94560;
+    color: #ffffff;
+    border: none;
+}
+.btn-create:hover {
+    background-color: #c73652;
+    color: #ffffff;
+}
+
+.btn-join {
+    background-color: #0f3460;
+    color: #ffffff;
+    border: none;
+}
+.btn-join:hover {
+    background-color: #0a2540;
+    color: #ffffff;
+}
+
+.divider-text {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+/* ------ Chat Room Layout ------ */
+/* The room is split into a sidebar on the left and the main chat on the right.
+   calc(100vh - 56px) fills the screen below the navbar. */
+.chat-layout {
+    display: flex;
+    height: calc(100vh - 56px);
+}
+
+/* ------ Sidebar ------ */
+.chat-sidebar {
+    width: 220px;
+    min-width: 180px;
+    background-color: #16213e;
+    border-right: 1px solid #0f3460;
+    padding: 20px 16px;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.room-code {
+    font-size: 1.6rem;
+    font-weight: bold;
+    letter-spacing: 0.25em;
+    color: #e94560;
+    cursor: pointer;
+    user-select: all;
+}
+.room-code:hover {
+    color: #ff6b7a;
+}
+
+.member-list {
+    margin: 0;
+    padding: 0;
+}
+.member-item {
+    padding: 5px 0;
+    font-size: 0.9rem;
+    border-bottom: 1px solid #0f3460;
+    color: #c0c0d0;
+}
+.member-you {
+    color: #e94560;
+    font-weight: bold;
+}
+.badge-you {
+    font-size: 0.65rem;
+    background-color: #e94560;
+    color: white;
+    padding: 1px 5px;
+    border-radius: 8px;
+    margin-left: 5px;
+    vertical-align: middle;
+}
+
+.btn-leave {
+    background-color: transparent;
+    border: 1px solid #e94560;
+    color: #e94560;
+    font-size: 0.85rem;
+}
+.btn-leave:hover {
+    background-color: #e94560;
+    color: white;
+}
+
+/* ------ Main Chat Area ------ */
+.chat-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Scrollable message history */
+.message-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* ------ Individual Messages ------ */
+.message {
+    display: flex;
+    flex-direction: column;
+    max-width: 65%;
+}
+
+/* Your own messages: aligned to the right */
+.message-mine {
+    align-self: flex-end;
+    align-items: flex-end;
+}
+
+/* Other people's messages: aligned to the left */
+.message-theirs {
+    align-self: flex-start;
+    align-items: flex-start;
+}
+
+.message-bubble {
+    padding: 9px 14px;
+    border-radius: 16px;
+    font-size: 0.95rem;
+    word-break: break-word;
+}
+
+.message-mine .message-bubble {
+    background-color: #e94560;
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+}
+
+.message-theirs .message-bubble {
+    background-color: #0f3460;
+    color: #e0e0e0;
+    border-bottom-left-radius: 4px;
+}
+
+.message-author {
+    font-size: 0.75rem;
+    color: #888;
+    margin-bottom: 3px;
+    padding-left: 2px;
+}
+
+.message-meta {
+    font-size: 0.7rem;
+    color: #666;
+    margin-top: 3px;
+    padding: 0 2px;
+}
+
+/* System messages: centered, subtle */
+.system-message {
+    align-self: center;
+    font-size: 0.78rem;
+    color: #666;
+    background-color: #16213e;
+    padding: 4px 12px;
+    border-radius: 12px;
+}
+
+/* ------ Message Input ------ */
+.message-input-area {
+    padding: 14px 16px;
+    background-color: #16213e;
+    border-top: 1px solid #0f3460;
+}
+
+.message-input-area .form-control {
+    background-color: #1a1a2e;
+    border-color: #0f3460;
+    color: #e0e0e0;
+    border-radius: 20px;
+    padding: 10px 16px;
+}
+
+.message-input-area .form-control:focus {
+    border-color: #e94560;
+    box-shadow: 0 0 0 0.2rem rgba(233, 69, 96, 0.25);
+    background-color: #1a1a2e;
+    color: #e0e0e0;
+}
+
+.btn-send {
+    background-color: #e94560;
+    color: #ffffff;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 22px;
+    white-space: nowrap;
+}
+.btn-send:hover {
+    background-color: #c73652;
+    color: #ffffff;
+}

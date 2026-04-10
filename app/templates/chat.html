@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Room {{ code }} — SimpleChat{% endblock %}
+
+{% block content %}
+<div class="chat-layout">
+
+    <!-- ================================================
+         Sidebar: room info and member list
+    ================================================ -->
+    <aside class="chat-sidebar">
+        <div class="mb-3">
+            <div class="small text-muted mb-1">Room Code</div>
+            <!-- Clicking the code copies it to clipboard (handled in chat.js) -->
+            <div class="room-code" id="roomCode" title="Click to copy">{{ code }}</div>
+            <div class="small text-muted mt-1" id="copyHint">Click code to copy</div>
+        </div>
+
+        <hr class="border-secondary" />
+
+        <div>
+            <div class="small text-muted mb-2">Members (<span id="memberCount">{{ members|length }}</span>/8)</div>
+            <ul class="member-list list-unstyled" id="memberList">
+                {% for member in members %}
+                    <li class="member-item {% if member['username'] == username %}member-you{% endif %}">
+                        {{ member['username'] }}
+                        {% if member['username'] == username %}<span class="badge-you">you</span>{% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <hr class="border-secondary" />
+
+        <!-- Leave Room button posts to the leave route -->
+        <form action="{{ url_for('chat.leave_room', code=code) }}" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+            <button type="submit" class="btn btn-leave w-100">Leave Room</button>
+        </form>
+    </aside>
+
+    <!-- ================================================
+         Main chat area: message history + input
+    ================================================ -->
+    <div class="chat-main">
+
+        <!-- Message history -->
+        <div class="message-area" id="messageArea">
+            {% for msg in messages %}
+                {% if msg['username'] == 'System' %}
+                    <!-- System messages (joined/left) appear centered -->
+                    <div class="system-message">{{ msg['content'] }}</div>
+                {% elif msg['username'] == username %}
+                    <!-- The logged-in user's own messages appear on the right -->
+                    <div class="message message-mine">
+                        <div class="message-bubble">{{ msg['content'] }}</div>
+                        <div class="message-meta">{{ msg['sent_at'][:16].replace('T', ' ') }}</div>
+                    </div>
+                {% else %}
+                    <!-- Other people's messages appear on the left -->
+                    <div class="message message-theirs">
+                        <div class="message-author">{{ msg['username'] }}</div>
+                        <div class="message-bubble">{{ msg['content'] }}</div>
+                        <div class="message-meta">{{ msg['sent_at'][:16].replace('T', ' ') }}</div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <!-- Message input -->
+        <div class="message-input-area">
+            <form id="messageForm" class="d-flex gap-2" autocomplete="off">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                <input type="text" class="form-control" id="messageInput"
+                       placeholder="Type a message..." maxlength="500" required />
+                <button type="submit" class="btn btn-send">Send</button>
+            </form>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!--
+    Pass server values into JavaScript.
+    The chat.js file needs to know the room code, the current user's
+    name, and the id of the last loaded message (to know where to
+    start polling from).
+-->
+<script>
+    var ROOM_CODE       = "{{ code }}";
+    var MY_USERNAME     = "{{ username }}";
+    var LAST_MESSAGE_ID = {{ last_message_id }};
+</script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}
